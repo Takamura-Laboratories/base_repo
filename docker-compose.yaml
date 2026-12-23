@@ -1,0 +1,15 @@
+services:
+  proxy:
+    container_name: "stack_proxy"
+    image: nginx:latest
+    # Add the services port to the proxy ports to avoid confusion
+    # like, (service)5000 + (proxy) 80 = 5080 or (service)80 + (proxy)80 = 1060 (not really but you got it)
+    # Note: do not change the container ports (right hand)
+    ports:
+      - 80:80
+      - 43:443
+    # Configuration and Certificate files
+    # Do not alter
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - ${HOME}/Desktop/Certificates:/etc/nginx/certs:ro
