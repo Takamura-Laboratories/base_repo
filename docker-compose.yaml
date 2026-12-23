@@ -1,5 +1,5 @@
 services:
-  proxy:
+  nginx:
     container_name: "stack_proxy"
     image: nginx:latest
     # Add the services port to the proxy ports to avoid confusion
